@@ -733,7 +733,7 @@
                         <li>kernel (6.18): zero partial pages with init_on_free in early boot</li>
                         <li>kernel (6.18): remove our standalone early boot memory zeroing now we've extended init_on_free to replace it to avoid a redundant pass of zeroing increasing boot time</li>
                         <li>kernel (6.1): fix upstream LTS regression made far more likely by the update to 6.1.193 where disconnecting a USB audio device such as a USB-C headphone adapter could hang in the kernel and prevent the device from being detected again until the next reboot</li>
-                        <li>(6th through 9th generation Pixels and Pixel 10a): fix a upstream use-after-free bug in the LWIS camera driver that could cause a kernel panic if a timer was still running when the last camera client closed (caught by MTE)</li>
+                        <li>kernel (6th through 9th generation Pixels and Pixel 10a): fix a upstream use-after-free bug in the LWIS camera driver that could cause a kernel panic if a timer was still running when the last camera client closed (caught by MTE)</li>
                         <li>Pixel 6 and Pixel 6 Pro: improve wording for the end-of-life notification to avoid it being misinterpreted as GrapheneOS updates being over</li>
                     </ul>
 
