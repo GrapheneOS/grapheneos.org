@@ -693,9 +693,22 @@
 
                     <p>This is the initial release of GrapheneOS based on Android 17 QPR2.</p>
 
+                    <p>Pixel 6 and Pixel 6 Pro are end-of-life and the stock OS wasn't ported to
+                    Android 17 QPR2 so there aren't QPR2 drivers or firmware available. December
+                    2026 stock OS release for both devices is a variant of the October 2026 release
+                    without newer AOSP or Pixel security patches. It's a final round of fixes for
+                    bugs which were already largely fixed by GrapheneOS including memory pressure
+                    lag introduced by Android 17 QPR1. We already shipped the December 2026 patches
+                    for AOSP as part of our security preview releases and Pixel security updates are
+                    not available so we aren't in a rush to make another release for the Pixel 6 and
+                    Pixel 6 Pro. We plan to port both to Android 17 QPR2 based on binary patches for
+                    the userspace drivers and HALs as a low priority. It won't be held to the same
+                    standards as our official releases and the priority will be avoiding making any
+                    changes outside of the adevtool support for both devices.</p>
+
                     <p>Tags:</p>
                     <ul>
-                        <li><a href="https://github.com/GrapheneOS/platform_manifest/releases/tag/2026113000">2026113000</a> (Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Tablet, Pixel Fold, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold, Pixel 9a, Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, Pixel 10a, emulator, generic, other targets)</li>
+                        <li><a href="https://github.com/GrapheneOS/platform_manifest/releases/tag/2026113000">2026113000</a> (Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Tablet, Pixel Fold, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold, Pixel 9a, Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, Pixel 10a, emulator, generic, other targets)</li>
                     </ul>
 
                     <p>Changes since the 2026113000 release:</p>
