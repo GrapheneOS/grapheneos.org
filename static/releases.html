@@ -717,7 +717,8 @@
                         <li>full 2026-12-05 security patch level</li>
                         <li>rebased onto CP4A.261205.010 Android Open Source Project release (Android 17 QPR2)</li>
                         <li>update Pixel firmware, drivers, HALs and other device related code to December 2026 releases (kernel patches were reverse engineered and verified to match the December 2026 code when compiled due to Google's continued lack of GPLv2 compliance)</li>
-                        <li>require INTERNET permission for RTP recording to fix a Network permission bypass</li>
+                        <li>require INTERNET permission for RTP recording and RTP playback to fix a Network permission bypass</li>
+                        <li>fix RTP socket VPN bypass</li>
                         <li>add missing content URI validation in persistPendingMmsIfRequired()</li>
                         <li>fix another issue with MMS in secondary users</li>
                         <li>hardened_malloc: implement M_PURGE_ALL in addition to M_PURGE for minor new callers</li>
