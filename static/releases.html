@@ -724,6 +724,7 @@
                         <li>fix another issue with MMS in secondary users</li>
                         <li>fix init-time crashes of app zygote children when MTE is forcibly on (not a new issue and does not impact secure spawning)</li>
                         <li>hardened_malloc: implement M_PURGE_ALL in addition to M_PURGE for minor new callers</li>
+                        <li>hardened_malloc: fix handling an obscure out-of-memory error when unmapping trailing space as part of creating of an allocation with alignment above the page size (not a practical issue)</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): fix a regression in the 6.18 kernel port where runtime power management could suspend an SMMU without a kernel-managed power domain, blocking direct memory access from its devices until it resumed</li>
                         <li>kernel (6.1): fix upstream LTS regression from the update to 6.1.193 where input from HID devices sending reports shorter than declared by their descriptor was dropped, which broke the button on certain USB-C earbuds</li>
                         <li>kernel (Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Tablet, Pixel Fold, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold, Pixel 9a, Pixel 10a): move Mali firmware loading to a kernel worker to avoid it failing when the userspace process which triggered it is killed, which could leave the device stuck at the boot logo after an update</li>
