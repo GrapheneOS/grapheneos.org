@@ -705,6 +705,8 @@
                         <li>rebased onto CP4A.261205.010 Android Open Source Project release (Android 17 QPR2)</li>
                         <li>update Pixel firmware, drivers, HALs and other device related code to December 2026 releases (kernel patches were reverse engineered and verified to match the December 2026 code when compiled due to Google's continued lack of GPLv2 compliance)</li>
                         <li>require INTERNET permission for RTP recording to fix a Network permission bypass</li>
+                        <li>add missing content URI validation in persistPendingMmsIfRequired()</li>
+                        <li>fix another issue with MMS in secondary users</li>
                         <li>hardened_malloc: implement M_PURGE_ALL in addition to M_PURGE for minor new callers</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): fix a regression in the 6.18 kernel port where runtime power management could suspend an SMMU without a kernel-managed power domain, blocking direct memory access from its devices until it resumed</li>
                         <li>kernel (6.1): fix upstream LTS regression from the update to 6.1.193 where input from HID devices sending reports shorter than declared by their descriptor was dropped, which broke the button on certain USB-C earbuds</li>
