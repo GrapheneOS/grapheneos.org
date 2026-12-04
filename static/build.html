@@ -299,16 +299,16 @@ source ~/.bashrc</pre>
                     <section id="development-branch">
                         <h4><a href="#development-branch">Development branch</a></h4>
 
-                        <p>The <code>17</code> branch is the main development branch of
-                        GrapheneOS based on Android 17. The <code>17</code> branch of
+                        <p>The <code>17-qpr2</code> branch is the main development branch of
+                        GrapheneOS based on Android 17 QPR2. The <code>17-qpr2</code> branch of
                         GrapheneOS should be used for generic builds including the emulator, porting
                         to other devices and for non-legacy officially supported devices.</p>
 
-                        <p>To sync the <code>17</code> branch:</p>
+                        <p>To sync the <code>17-qpr2</code> branch:</p>
 
-                        <pre>mkdir grapheneos-17
-cd grapheneos-17
-repo init -u https://github.com/GrapheneOS/platform_manifest.git -b 17
+                        <pre>mkdir grapheneos-17-qpr2
+cd grapheneos-17-qpr2
+repo init -u https://github.com/GrapheneOS/platform_manifest.git -b 17-qpr2
 repo sync -j8</pre>
 
                         <p>If your network is unreliable and <code>repo sync</code> fails, you can run the
@@ -694,7 +694,7 @@ cd ../..</pre>
 
                         <pre>mkdir -p android/kernel/6.18
 cd android/kernel/6.18
-repo init -u https://github.com/GrapheneOS/kernel_manifest-6.18.git -b 17
+repo init -u https://github.com/GrapheneOS/kernel_manifest-6.18.git -b 17-qpr2
 repo sync -j8</pre>
 
                         <p>To build the arm64 kernel image and modules:</p>
@@ -703,7 +703,7 @@ repo sync -j8</pre>
 
                         <p>Replace the prebuilts in the OS source tree:</p>
 
-                        <pre>ANDROID_BUILD_TOP=~/android/grapheneos-17 ARCH=arm64 common/update_generic_prebuilts.sh</pre>
+                        <pre>ANDROID_BUILD_TOP=~/android/grapheneos-17-qpr2 ARCH=arm64 common/update_generic_prebuilts.sh</pre>
 
                         <p>To build the x86_64 kernel image and modules:</p>
 
@@ -711,7 +711,7 @@ repo sync -j8</pre>
 
                         <p>Replace the prebuilts in the OS source tree:</p>
 
-                        <pre>ANDROID_BUILD_TOP=~/android/grapheneos-17 ARCH=x86_64 common/update_generic_prebuilts.sh</pre>
+                        <pre>ANDROID_BUILD_TOP=~/android/grapheneos-17-qpr2 ARCH=x86_64 common/update_generic_prebuilts.sh</pre>
                     </section>
 
                     <section id="kernel-microdroid">
@@ -723,7 +723,7 @@ repo sync -j8</pre>
 
                         <pre>mkdir -p android/kernel/6.18
 cd android/kernel/6.18
-repo init -u https://github.com/GrapheneOS/kernel_manifest-6.18.git -b 17
+repo init -u https://github.com/GrapheneOS/kernel_manifest-6.18.git -b 17-qpr2
 repo sync -j8</pre>
 
                         <p>To build the arm64 kernel image:</p>
@@ -732,7 +732,7 @@ repo sync -j8</pre>
 
                         <p>Replace the prebuilts in the OS source tree:</p>
 
-                        <pre>ANDROID_BUILD_TOP=~/android/grapheneos-17 ARCH=arm64 common/update_microdroid_prebuilts.sh</pre>
+                        <pre>ANDROID_BUILD_TOP=~/android/grapheneos-17-qpr2 ARCH=arm64 common/update_microdroid_prebuilts.sh</pre>
 
                         <p>To build the x86_64 kernel image:</p>
 
@@ -740,7 +740,7 @@ repo sync -j8</pre>
 
                         <p>Replace the prebuilts in the OS source tree:</p>
 
-                        <pre>ANDROID_BUILD_TOP=~/android/grapheneos-17 ARCH=x86_64 common/update_microdroid_prebuilts.sh</pre>
+                        <pre>ANDROID_BUILD_TOP=~/android/grapheneos-17-qpr2 ARCH=x86_64 common/update_microdroid_prebuilts.sh</pre>
                     </section>
 
                     <section id="kernel-6th-through-9th-generation-pixels">
