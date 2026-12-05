@@ -751,7 +751,7 @@
                         <li>kernel (Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Tablet, Pixel Fold, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold, Pixel 9a, Pixel 10a): panic when Mali firmware loading fails instead of retrying it the next time the GPU is opened since retrying doesn't work once the firmware has booted due to multiple double frees and other bugs which would be complex to fix correctly</li>
                         <li>kernel (Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Tablet, Pixel Fold, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold, Pixel 9a, Pixel 10a): remove our previous fix for a double-free in the Mali firmware loading error handling code now that it's unreachable</li>
                         <li>kernel (Pixel 7 Pro): fix a regression where certain third party replacement touchscreens could remain unresponsive because the driver rejected the valid sensor grid reported after the Synaptics controller recovered from bootloader mode (side effect of input validation added in the <a href="#2026112700">2026112700</a> release to prevent memory corruption bugs found through user crash reports and subsequent code review)</li>
-                        <li>extend GrapheneOS remote provisioning service to being the default server for apps to perform their own MediaDRM provisioning</li>
+                        <li>extend GrapheneOS remote provisioning service to being the default server for apps performing their own MediaDRM provisioning</li>
                         <li>adevtool: switch to Soong-only builds to fix compatibility for Android 17 QPR2</li>
                     </ul>
 
