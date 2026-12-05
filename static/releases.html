@@ -707,6 +707,12 @@
                         <li>SystemUI: refresh lockscreen user avatar on user switcher changes (fixes upstream Android QPR2 regression)</li>
                         <li>SystemUI: update the lockscreen next alarm when the clock is set (bug in the GrapheneOS smartspace implementation we made to match the Pixel UI)</li>
                         <li>SystemUI: fix pre-existing (predates QPR2) upstream bug causing the mobile data quick tile to be removed at boot</li>
+                        <li>kernel (6.18): update to latest GKI LTS branch revision including update to 6.18.66</li>
+                        <li>kernel (6.18): restore 3 upstream TCP patches skipped to preserve the GKI module ABI, including a fix for a possible use-after-free if a reuseport group selects a closed listener for a pending connection</li>
+                        <li>kernel (6.18): restore an upstream fix for a possible kernel crash in virtio networking and TUN/TAP when the outer IP and UDP headers don't match the declared UDP tunnel segmentation offload type (skipped to preserve the GKI module ABI)</li>
+                        <li>kernel (6.18): fix videobuf2 dropping references to DMA-BUFs still attached to a driver when replacement buffers fail validation and leaking references when attaching or mapping replacement buffers fails</li>
+                        <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): port the Android common kernel's extended per-process zram prefetch interface to report how many bytes were read back into zram while keeping support for the original Android 17 QPR2 request</li>
+                        <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): port the Android common kernel change to skip shared pages during per-process zram writeback, avoiding unnecessary storage reads for other processes</li>
                     </ul>
 
                     <p>All of the Android 17 QPR2 security patches from the current January 2027, February 2027, March 2027, April 2027, May 2027 and June 2027 Android Security Bulletins are included in the 2026120401 security preview release. List of additional fixed CVEs:</p>
