@@ -714,6 +714,7 @@
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): port the Android common kernel's extended per-process zram prefetch interface to report how many bytes were read back into zram while keeping support for the original Android 17 QPR2 request</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): port the Android common kernel change to skip shared pages during per-process zram writeback, avoiding unnecessary storage reads for other processes</li>
                         <li>soong: reduce memory usage of JVM build tools</li>
+                        <li>adevtool: improve process-bulletin-patches command</li>
                     </ul>
 
                     <p>All of the Android 17 QPR2 security patches from the current January 2027, February 2027, March 2027, April 2027, May 2027 and June 2027 Android Security Bulletins are included in the 2026120401 security preview release. List of additional fixed CVEs:</p>
@@ -767,6 +768,7 @@
                         <li>kernel (Pixel 7 Pro): fix a regression where certain third party replacement touchscreens could remain unresponsive because the driver rejected the valid sensor grid reported after the Synaptics controller recovered from bootloader mode (side effect of input validation added in the <a href="#2026112700">2026112700</a> release to prevent memory corruption bugs found through user crash reports and subsequent code review)</li>
                         <li>extend GrapheneOS remote provisioning service to being the default server for apps performing their own MediaDRM provisioning</li>
                         <li>adevtool: switch to Soong-only builds to fix compatibility for Android 17 QPR2</li>
+                        <li>adevtool: improve process-bulletin-patches command</li>
                     </ul>
 
                     <p>All of the Android 17 QPR2 security patches from the current January 2027, February 2027, March 2027, April 2027, May 2027 and June 2027 Android Security Bulletins are included in the 2026120401 security preview release. List of additional fixed CVEs:</p>
