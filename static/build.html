@@ -546,7 +546,7 @@ cd ../..</pre>
 
                     <p>Generate an OpenSSH key for signing factory images:</p>
 
-                    <pre>ssh-keygen -t ed25519 -f keys/tegu/id_ed25519</pre>
+                    <pre>ssh-keygen -t ecdsa -b 521 -f keys/tegu/id_ecdsa</pre>
 
                     <p>The passphrase for the SSH key should also match the other keys, although we
                     don't currently handle it automatically in the encrypt/decrypt scripts.</p>
