@@ -713,6 +713,7 @@
                         <li>kernel (6.18): fix videobuf2 dropping references to DMA-BUFs still attached to a driver when replacement buffers fail validation and leaking references when attaching or mapping replacement buffers fails</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): port the Android common kernel's extended per-process zram prefetch interface to report how many bytes were read back into zram while keeping support for the original Android 17 QPR2 request</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): port the Android common kernel change to skip shared pages during per-process zram writeback, avoiding unnecessary storage reads for other processes</li>
+                        <li>soong: reduce memory usage of JVM build tools</li>
                     </ul>
 
                     <p>All of the Android 17 QPR2 security patches from the current January 2027, February 2027, March 2027, April 2027, May 2027 and June 2027 Android Security Bulletins are included in the 2026120401 security preview release. List of additional fixed CVEs:</p>
