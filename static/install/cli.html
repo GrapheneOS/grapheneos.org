@@ -240,21 +240,21 @@
                     Ubuntu:</p>
 
                     <pre>sudo apt install libarchive-tools
-curl -O https://dl.google.com/android/repository/platform-tools_r35.0.2-linux.zip
-echo 'acfdcccb123a8718c46c46c059b2f621140194e5ec1ac9d81715be3d6ab6cd0a  platform-tools_r35.0.2-linux.zip' | sha256sum -c
-bsdtar xvf platform-tools_r35.0.2-linux.zip</pre>
+curl -O https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip
+echo '214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1  platform-tools_r37.0.3-linux.zip' | sha256sum -c
+bsdtar xvf platform-tools_r37.0.3-linux.zip</pre>
 
                     <p>To download, verify and extract the standalone platform-tools on macOS:</p>
 
-                    <pre>curl -O https://dl.google.com/android/repository/platform-tools_r35.0.2-darwin.zip
-echo 'SHA256 (platform-tools_r35.0.2-darwin.zip) = 1820078db90bf21628d257ff052528af1c61bb48f754b3555648f5652fa35d78' | shasum -c
-tar xvf platform-tools_r35.0.2-darwin.zip</pre>
+                    <pre>curl -O https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip
+echo 'SHA256 (platform-tools_r37.0.3-darwin.zip) = df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6' | shasum -c
+tar xvf platform-tools_r37.0.3-darwin.zip</pre>
 
                     <p>To download, verify and extract the standalone platform-tools on Windows:</p>
 
-                    <pre>curl -O https://dl.google.com/android/repository/platform-tools_r35.0.2-win.zip
-(Get-FileHash platform-tools_r35.0.2-win.zip).hash -eq "2975a3eac0b19182748d64195375ad056986561d994fffbdc64332a516300bb9"
-tar xvf platform-tools_r35.0.2-win.zip</pre>
+                    <pre>curl -O https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip
+(Get-FileHash platform-tools_r37.0.3-win.zip).hash -eq "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d"
+tar xvf platform-tools_r37.0.3-win.zip</pre>
 
                     <p>Next, add the tools to your <code>PATH</code> in the current shell so they can be
                     used without referencing them by file path, enabling usage by the flashing script.</p>
@@ -280,7 +280,7 @@ tar xvf platform-tools_r35.0.2-win.zip</pre>
                 <p>Example of the output after following the instructions above for the
                 standalone platform-tools:</p>
 
-                <pre>fastboot version 35.0.2-12147458
+                <pre>fastboot version 37.0.3-16887417
 Installed as /home/username/platform-tools/fastboot</pre>
             </section>
 
