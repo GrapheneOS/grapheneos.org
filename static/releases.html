@@ -740,6 +740,7 @@
                          <li>kernel (6.18): backport an upstream TCP Fast Open fix which Linux 6.18.66 is missing despite including a patch depending on it, which avoids TCP Fast Open stalls on the first write to blocking sockets with cached cookies</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): port the Android common kernel's extended per-process zram prefetch interface to report how many bytes were read back into zram while keeping support for the original Android 17 QPR2 request</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): port the Android common kernel change to skip shared pages during per-process zram writeback, avoiding unnecessary storage reads for other processes</li>
+                        <li>switch from ed25519 to ECDSA P-521 for signing install zips and Git tags (the new allowed_signers is signed by the legacy ed25519 key at allowed_signers.ed25519.sig)</li>
                         <li>soong: reduce memory usage of JVM build tools</li>
                         <li>adevtool: improve process-bulletin-patches command</li>
                     </ul>
