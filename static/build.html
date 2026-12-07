@@ -966,28 +966,32 @@ git checkout <var>VERSION</var></pre>
 
                 <p>Using the official releases of the SDK is recommended for simplicity, although with
                 a lot of effort you can build everything yourself. Distribution packages are generally
-                quite out-of-date and should be avoided. To set up a minimal SDK installation at
-                <code>~/android/sdk</code> without Android Studio:</p>
+                quite out-of-date and should be avoided. The SDK is managed with the
+                <code>android</code> command from the Android CLI, which replaces the deprecated
+                <code>sdkmanager</code> tool. To install the Android CLI at
+                <code>~/android/cli</code>:</p>
 
-                <pre>mkdir -p ~/android/sdk/bootstrap
-cd ~/android/sdk/bootstrap
-curl -O https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
-echo '2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  commandlinetools-linux-11076708_latest.zip' | sha256sum -c
-unzip commandlinetools-linux-11076708_latest.zip
-cmdline-tools/bin/sdkmanager 'cmdline-tools;latest' --sdk_root=$HOME/android/sdk
-cd ..
-rm -r bootstrap</pre>
+                <pre>mkdir -p ~/android/cli
+cd ~/android/cli
+curl -O https://dl.google.com/android/cli/1.1.17123800/linux_x86_64/android
+echo 'fb2d7340b3169e54e456b44ad332dbb9295a6d47128db87d0f9810e729d23d3d  android' | sha256sum -c
+chmod +x android</pre>
+
+                <p>The Android CLI collects usage data by default and starts doing it the first time
+                it's run. Disable it before running the Android CLI:</p>
+
+                <pre>echo --no-metrics &gt;&gt; ~/.androidrc</pre>
 
                 <p>Set <code>ANDROID_HOME</code> to point at the SDK installation in your current
-                shell and shell profile configuration. You also need to add the
-                <code>cmdline-tools</code> binaries to your <code>PATH</code>. For example:</p>
+                shell and shell profile configuration. You also need to add the Android CLI to your
+                <code>PATH</code>. For example:</p>
 
                 <pre>export ANDROID_HOME="$HOME/android/sdk"
-export PATH="$HOME/android/sdk/cmdline-tools/latest/bin:$PATH"</pre>
+export PATH="$HOME/android/cli:$PATH"</pre>
 
                 <p>Install platform-tools for tools like adb and fastboot:</p>
 
-                <pre>sdkmanager platform-tools</pre>
+                <pre>android sdk install platform-tools</pre>
 
                 <p>Add the <code>platform-tools</code> executables to your <code>PATH</code>:</p>
 
@@ -996,23 +1000,25 @@ export PATH="$HOME/android/sdk/cmdline-tools/latest/bin:$PATH"</pre>
                 <p>For running the Compatibility Test Suite you'll also need the build-tools for
                 aapt:</p>
 
-                <pre>sdkmanager 'build-tools;36.0.0'</pre>
+                <pre>android sdk install build-tools/37.0.0</pre>
 
                 <p>Add the <code>build-tools</code> executables to your <code>PATH</code>:</p>
 
-                <pre>export PATH="$HOME/android/sdk/build-tools/36.0.0:$PATH"</pre>
+                <pre>export PATH="$HOME/android/sdk/build-tools/37.0.0:$PATH"</pre>
 
                 <p>For working with native code, you need the NDK:</p>
 
-                <pre>sdkmanager 'ndk;29.0.14206865'</pre>
+                <pre>android sdk install ndk/30.0.16248370</pre>
 
-                <p>Add the <code>ndk-bundle</code> executables to your <code>PATH</code>:</p>
+                <p>Add the NDK executables to your <code>PATH</code>:</p>
 
-                <pre>export PATH="$HOME/android/sdk/ndk/27.2.12479018:$PATH"</pre>
+                <pre>export PATH="$HOME/android/sdk/ndk/30.0.16248370:$PATH"</pre>
 
-                <p>You should update the sdk before use from this point onwards:</p>
+                <p>You should update the Android CLI and the SDK before use from this point
+                onwards:</p>
 
-                <pre>sdkmanager --update</pre>
+                <pre>android update
+android sdk update</pre>
             </article>
 
             <article id="android-studio">
