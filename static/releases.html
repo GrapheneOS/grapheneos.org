@@ -703,6 +703,7 @@
                     <ul>
                         <li>fix upstream bug causing default voice assistant being to be reset after each reboot</li>
                         <li>fix rotate and crop query for camera clients in profiles</li>
+                        <li>SurfaceFlinger: keep a registered pacesetter while unregistering a display to avoid a rare use-after-free race condition</li>
                         <li>WMShell: fix shrunk window header icon of user-badged apps</li>
                         <li>SystemUI: add missing handling of profile locking after screen timeout for nested secondary profiles</li>
                         <li>SystemUI: fix interference between scheduled profile locking actions for nested secondary profiles</li>
