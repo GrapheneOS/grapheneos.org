@@ -421,7 +421,7 @@ Installed as /home/username/platform-tools/fastboot</pre>
 
                 <pre>echo "previous allowed_signers content" > allowed_signers.ed25519
 curl -O https://releases.grapheneos.org/allowed_signers.ed25519.sig
-ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "factory images" -s allowed_signers.ed25519.sig &lt; allowed_signers</pre>
+ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers</pre>
 
                 <p>Download the factory images for the device from <a href="/releases">the releases
                 page</a>. For example, to download the <code><var>VERSION</var></code> release for
