@@ -331,7 +331,22 @@ repo init -u https://github.com/GrapheneOS/platform_manifest.git -b refs/tags/<v
 
                         <p>Obtain SSH public key for verifying tags:</p>
 
-                        <pre>curl https://grapheneos.org/allowed_signers > ~/.ssh/grapheneos_allowed_signers</pre>
+                        <pre>curl -O https://releases.grapheneos.org/allowed_signers</pre>
+
+                        <p>The current <code>allowed_signers</code> file is signed with an ed25519 key
+                        included in the previous allowed_signers published at the following locations:</p>
+
+                        <ul>
+                            <li><a href="https://bsky.app/profile/grapheneos.org/post/3kleyygkptm2x">Bluesky</a></li>
+                            <li><a href="https://x.com/GrapheneOS/status/1757758688952009209">X</a></li>
+                            <li><a href="https://grapheneos.social/@GrapheneOS/111930136612768280">Mastodon</a></li>
+                        </ul>
+
+                        <p>To verify the current <code>allowed_signers</code> file:</p>
+
+                        <pre>echo "previous allowed_signers content" > allowed_signers.ed25519
+        curl -O https://releases.grapheneos.org/allowed_signers.ed25519.sig
+        ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers</pre>
 
                         <p>Verify the manifest:</p>
 
