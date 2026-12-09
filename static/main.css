@@ -565,7 +565,7 @@ hr {
     align-items: center;
     gap: 1rem;
     padding: 0.5rem 0;
-    border-bottom: 0.5px solid #74777f; /* outline */
+    border-bottom: 1px solid #74777f; /* outline */
 }
 
 .post-title {
