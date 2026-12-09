@@ -403,10 +403,10 @@ Installed as /home/username/platform-tools/fastboot</pre>
                 using it for the rest of the installation process, so these instructions use
                 <code>curl</code>.</p>
 
-                <p>Download <a href="https://releases.grapheneos.org/allowed_signers">the factory images
+                <p>Download <a href="/allowed_signers">the factory images
                 public key (allowed_signers)</a> in order to verify the factory images:</p>
 
-                <pre>curl -O https://releases.grapheneos.org/allowed_signers</pre>
+                <pre>curl -O https://grapheneos.org/allowed_signers</pre>
 
                 <p>The current <code>allowed_signers</code> file is signed with an ed25519 key
                 included in the previous allowed_signers published at the following locations:</p>
@@ -420,7 +420,7 @@ Installed as /home/username/platform-tools/fastboot</pre>
                 <p>To verify the current <code>allowed_signers</code> file:</p>
 
                 <pre>echo "previous allowed_signers content" > allowed_signers.ed25519
-curl -O https://releases.grapheneos.org/allowed_signers.ed25519.sig
+curl -O https://grapheneos.org/allowed_signers.ed25519.sig
 ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers</pre>
 
                 <p>Download the factory images for the device from <a href="/releases">the releases
