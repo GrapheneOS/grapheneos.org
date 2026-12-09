@@ -695,12 +695,13 @@
 
                     <p>Tags:</p>
                     <ul>
-                        <li><a href="https://github.com/GrapheneOS/platform_manifest/releases/tag/2026120600">2026120600</a> (Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Tablet, Pixel Fold, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold, Pixel 9a, Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, Pixel 10a, emulator, generic, other targets)</li>
+                        <li><a href="https://github.com/GrapheneOS/platform_manifest/releases/tag/2026120600">2026120600</a> (Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel Tablet, Pixel Fold, Pixel 8, Pixel 8 Pro, Pixel 8a, Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL, Pixel 9 Pro Fold, Pixel 9a, Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, Pixel 10a, Pixel 11, Pixel 11 Pro, Pixel 11 Pro XL, Pixel 11 Pro Fold, emulator, generic, other targets)</li>
                     </ul>
 
                     <p>Changes since the 2026120600 release:</p>
 
                     <ul>
+                        <li>add experimental support for the Pixel 11, Pixel 11 Pro, Pixel 11 Pro XL and Pixel 11 Pro Fold</li>
                         <li>fix upstream bug causing default voice assistant being to be reset after each reboot</li>
                         <li>fix rotate and crop query for camera clients in profiles</li>
                         <li>fix system_server crash in NotificationRuleManager deserialization path (this only occurred with a Private space in a secondary user with a lower user ID than the parent profile due to deleting a lower numbered profile before creating it combined with specific notification rules and led to these users having the Android 17 QPR2 rolled back each time)</li>
