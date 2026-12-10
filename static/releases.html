@@ -729,6 +729,7 @@
                         <li>Permission: fix padding of the blocked sensor card in permission app lists</li>
                         <li>Sandboxed Google Play compatibility layer: fix unnecessarily blocked activity launches to enable using certain features including the discover feed</li>
                         <li>kernel (6.18): update to latest GKI LTS branch revision including update to 6.18.67</li>
+                        <li>kernel (6.18): restore 11 upstream networking, Bluetooth and keyring patches skipped to preserve the GKI module ABI, including fixes for use-after-free bugs, hardening against malformed segmentation offload packets, a fix for bypassing bind conflict checks with SO_REUSEPORT and a fix for header offset overflow from repeated tunnel decapsulation</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): restore SMMU power domain validation (a no-op in practice since all shipped device trees pass this check)</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): fix a regression in the 6.18 kernel port which prevented the CAP sysfs driver from reporting certain firmware statistics</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold): fix a regression in the 6.18 kernel port breaking compatibility with a currently unused Android feature for enabling client isolation (no impact yet, but would have broken it if it ships)</li>
