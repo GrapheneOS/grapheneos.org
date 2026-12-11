@@ -539,11 +539,11 @@ cd ../..</pre>
                     derivation and AES256 as the cipher. Entering an empty passphrase will leave the
                     keys unencrypted rather than using an empty string as the passphrase.</p>
 
-                    <p>If you use swap, make sure it's encrypted, ideally with an ephemeral key
-                    rather a persistent key to support hibernation. Even with an ephemeral key, swap
-                    will reduce the security gained from encrypting the keys since it breaks the
-                    guarantee that they become at rest as soon as the signing process is finished.
-                    Consider disabling swap, at least during the signing process.</p>
+                    <p>If you use swap, make sure it's encrypted, ideally with an ephemeral per-boot
+                    key rather than a persistent key to support hibernation. Even with an ephemeral
+                    key, swap will reduce the security gained from encrypting the keys since it
+                    breaks the guarantee that they become at rest as soon as the signing process is
+                    finished. Consider disabling swap, at least during the signing process.</p>
 
                     <p>The <code>avb_pkmd.bin</code> file isn't needed for generating a signed release but
                     rather to set the public key used by the device to enforce verified boot.</p>
