@@ -202,7 +202,7 @@
                 for the current shell to avoid needing to reference it as <code>curl.exe</code>
                 instead of <code>curl</code>:</p>
 
-                <pre>Remove-Item Alias:Curl</pre>
+                <pre>if (Test-Path Alias:curl) { Remove-Item Alias:curl }</pre>
             </section>
 
             <section id="obtaining-fastboot">
