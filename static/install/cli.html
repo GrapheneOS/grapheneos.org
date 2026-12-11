@@ -417,11 +417,22 @@ Installed as /home/username/platform-tools/fastboot</pre>
                     <li><a href="https://grapheneos.social/@GrapheneOS/111930136612768280">Mastodon</a></li>
                 </ul>
 
-                <p>To verify the current <code>allowed_signers</code> file:</p>
+                <p>Download the signature for the current <code>allowed_signers</code> file:</p>
+
+                <pre>curl -O https://grapheneos.org/allowed_signers.ed25519.sig</pre>
+
+                <p>Replace <code>previous allowed_signers content</code> with the full signer line
+                from one of the posts above, then verify the current file.</p>
+
+                <p>On Linux and macOS:</p>
 
                 <pre>echo "previous allowed_signers content" > allowed_signers.ed25519
-curl -O https://grapheneos.org/allowed_signers.ed25519.sig
 ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers</pre>
+
+                <p>On Windows:</p>
+
+                <pre>Set-Content -Path allowed_signers.ed25519 -Encoding ascii -Value 'previous allowed_signers content'
+cmd /c 'ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers'</pre>
 
                 <p>Download the factory images for the device from <a href="/releases">the releases
                 page</a>. For example, to download the <code><var>VERSION</var></code> release for
