@@ -241,20 +241,17 @@
 
                     <pre>sudo apt install libarchive-tools
 curl -fO https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip
-echo '214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1  platform-tools_r37.0.3-linux.zip' | sha256sum -c
-bsdtar xvf platform-tools_r37.0.3-linux.zip</pre>
+echo '214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1  platform-tools_r37.0.3-linux.zip' | sha256sum -c &amp;&amp; bsdtar xvf platform-tools_r37.0.3-linux.zip</pre>
 
                     <p>To download, verify and extract the standalone platform-tools on macOS:</p>
 
                     <pre>curl -fO https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip
-echo 'SHA256 (platform-tools_r37.0.3-darwin.zip) = df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6' | shasum -c
-tar xvf platform-tools_r37.0.3-darwin.zip</pre>
+echo 'SHA256 (platform-tools_r37.0.3-darwin.zip) = df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6' | shasum -c &amp;&amp; tar xvf platform-tools_r37.0.3-darwin.zip</pre>
 
                     <p>To download, verify and extract the standalone platform-tools on Windows:</p>
 
                     <pre>curl -fO https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip
-(Get-FileHash platform-tools_r37.0.3-win.zip).hash -eq "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d"
-tar xvf platform-tools_r37.0.3-win.zip</pre>
+if ((Get-FileHash platform-tools_r37.0.3-win.zip).hash -eq "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d") { tar xvf platform-tools_r37.0.3-win.zip } else { throw "platform-tools SHA-256 verification failed" }</pre>
 
                     <p>Next, add the tools to your <code>PATH</code> in the current shell so they can be
                     used without referencing them by file path, enabling usage by the flashing script.</p>
