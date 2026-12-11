@@ -336,7 +336,7 @@ repo init -u https://github.com/GrapheneOS/platform_manifest.git -b refs/tags/<v
 
                         <p>Obtain SSH public key for verifying tags:</p>
 
-                        <pre>curl -O https://grapheneos.org/allowed_signers</pre>
+                        <pre>curl -fO https://grapheneos.org/allowed_signers</pre>
 
                         <p>The current <code>allowed_signers</code> file is signed with an ed25519 key
                         included in the previous allowed_signers published at the following locations:</p>
@@ -350,7 +350,7 @@ repo init -u https://github.com/GrapheneOS/platform_manifest.git -b refs/tags/<v
                         <p>To verify the current <code>allowed_signers</code> file:</p>
 
                         <pre>echo "previous allowed_signers content" > allowed_signers.ed25519
-        curl -O https://grapheneos.org/allowed_signers.ed25519.sig
+        curl -fO https://grapheneos.org/allowed_signers.ed25519.sig
         ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers</pre>
 
                         <p>Verify the manifest:</p>
@@ -1000,7 +1000,7 @@ git checkout <var>VERSION</var></pre>
 
                 <pre>mkdir -p ~/android/cli
 cd ~/android/cli
-curl -O https://dl.google.com/android/cli/1.1.17123800/linux_x86_64/android
+curl -fO https://dl.google.com/android/cli/1.1.17123800/linux_x86_64/android
 echo 'fb2d7340b3169e54e456b44ad332dbb9295a6d47128db87d0f9810e729d23d3d  android' | sha256sum -c
 chmod +x android</pre>
 
@@ -1056,7 +1056,7 @@ android sdk update</pre>
                 copy of it. For example:</p>
 
                 <pre>cd ~/android
-curl -O https://dl.google.com/dl/android/studio/ide-zips/2025.3.2.6/android-studio-panda2-linux.tar.gz
+curl -fO https://dl.google.com/dl/android/studio/ide-zips/2025.3.2.6/android-studio-panda2-linux.tar.gz
 echo '32942d8cd7688192cf3cd07bf282fb120035b9bd9b56e6f13c5540e6d39807e9 android-studio-panda2-linux.tar.gz' | sha256sum -c
 tar xvf android-studio-panda2-linux.tar.gz
 rm android-studio-panda2-linux.tar.gz
@@ -1115,21 +1115,21 @@ mv android-studio studio</pre>
 
                         <pre>mkdir -p ~/android/cts/{arm,x86}
 cd ~/android/cts/arm
-curl -O https://dl.google.com/dl/android/cts/android-cts-12_r1-linux_x86-arm.zip
+curl -fO https://dl.google.com/dl/android/cts/android-cts-12_r1-linux_x86-arm.zip
 unzip android-cts-12_r1-linux_x86-arm.zip
 rm android-cts-12_r1-linux_x86-arm.zip
-curl -O https://dl.google.com/dl/android/cts/android-cts-verifier-12_r1-linux_x86-arm.zip
+curl -fO https://dl.google.com/dl/android/cts/android-cts-verifier-12_r1-linux_x86-arm.zip
 unzip android-cts-verifier-12_r1-linux_x86-arm.zip
 rm android-cts-verifier-12_r1-linux_x86-arm.zip
 cd ~/android/cts/x86
-curl -O https://dl.google.com/dl/android/cts/android-cts-verifier-12_r1-linux_x86-x86.zip
+curl -fO https://dl.google.com/dl/android/cts/android-cts-verifier-12_r1-linux_x86-x86.zip
 unzip android-cts-verifier-12_r1-linux_x86-x86.zip
 rm android-cts-verifier-12_r1-linux_x86-x86.zip
-curl -O https://dl.google.com/dl/android/cts/android-cts-12_r1-linux_x86-x86.zip
+curl -fO https://dl.google.com/dl/android/cts/android-cts-12_r1-linux_x86-x86.zip
 unzip android-cts-12_r1-linux_x86-x86.zip
 rm android-cts-12_r1-linux_x86-x86.zip
 cd ~/android/cts
-curl -O https://dl.google.com/dl/android/cts/android-cts-media-1.5.zip
+curl -fO https://dl.google.com/dl/android/cts/android-cts-media-1.5.zip
 unzip android-cts-media-1.5.zip
 rm android-cts-media-1.5.zip</pre>
                     </section>

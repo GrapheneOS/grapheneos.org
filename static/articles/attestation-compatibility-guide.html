@@ -116,7 +116,7 @@
 
             <p>Obtain SSH public key for verifying the JSON object:</p>
 
-            <pre>curl -O https://grapheneos.org/allowed_signers</pre>
+            <pre>curl -fO https://grapheneos.org/allowed_signers</pre>
 
             <p>The current <code>allowed_signers</code> file is signed with an ed25519 key
             included in the previous allowed_signers published at the following locations:</p>
@@ -130,7 +130,7 @@
             <p>To verify the current <code>allowed_signers</code> file:</p>
 
             <pre>echo "previous allowed_signers content" > allowed_signers.ed25519
-curl -O https://grapheneos.org/allowed_signers.ed25519.sig
+curl -fO https://grapheneos.org/allowed_signers.ed25519.sig
 ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers</pre>
 
             <p>To verify the attestation metadata:</p>
