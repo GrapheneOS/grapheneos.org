@@ -527,39 +527,23 @@ cd ../..</pre>
                     factory reset. Note that the keys are used for a lot more than simply verifying
                     updates and verified boot.</p>
 
-                    <p>The sample certificate subject (<code>CN=GrapheneOS</code>) should be replaced with
-                    your own information.</p>
+                    <p>Set <code>CN</code> in <code>script/generate-keys</code> to the common name
+                    you want to use for your signing certificates. Run the script from the root of
+                    the source tree with the device codename to generate unique keys for each
+                    device variant. This example generates Pixel 9a keys in <code>keys/tegu</code>:</p>
 
-                    <p>You should set a passphrase for the signing keys to keep them at rest until you
-                    need to sign a release with them. The GrapheneOS scripts (<code>make_key</code> and
-                    <code>encrypt-keys</code>) encrypt the signing keys using scrypt for key derivation
-                    and AES256 as the cipher. If you use swap, make sure it's encrypted, ideally with an
-                    ephemeral key rather a persistent key to support hibernation. Even with an ephemeral
-                    key, swap will reduce the security gained from encrypting the keys since it breaks the
+                    <pre>script/generate-keys tegu</pre>
+
+                    <p>We recommend entering a passphrase to keep them encrypted between releases.
+                    The script uses <code>encrypt-keys</code> to encrypt them with scrypt for key
+                    derivation and AES256 as the cipher. Entering an empty passphrase will leave the
+                    keys unencrypted rather than using an empty string as the passphrase.</p>
+
+                    <p>If you use swap, make sure it's encrypted, ideally with an ephemeral key
+                    rather a persistent key to support hibernation. Even with an ephemeral key, swap
+                    will reduce the security gained from encrypting the keys since it breaks the
                     guarantee that they become at rest as soon as the signing process is finished.
                     Consider disabling swap, at least during the signing process.</p>
-
-                    <p>The encryption passphrase for all the keys generated for a device needs to
-                    match for compatibility with the GrapheneOS scripts.</p>
-
-                    <p>To generate keys for tegu (you should use unique keys per device
-                    variant):</p>
-
-                    <pre>mkdir -p keys/tegu
-cd keys/tegu
-CN=GrapheneOS
-../../development/tools/make_key releasekey "/CN=$CN/"
-../../development/tools/make_key platform "/CN=$CN/"
-../../development/tools/make_key shared "/CN=$CN/"
-../../development/tools/make_key media "/CN=$CN/"
-../../development/tools/make_key networkstack "/CN=$CN/"
-../../development/tools/make_key bluetooth "/CN=$CN/"
-../../development/tools/make_key sdk_sandbox "/CN=$CN/"
-../../development/tools/make_key gmscompat_lib "/CN=$CN/"
-../../development/tools/make_key nfc "/CN=$CN/"
-openssl genrsa 4096 | openssl pkcs8 -topk8 -scrypt -out avb.pem
-../../external/avb/avbtool.py extract_public_key --key avb.pem --output avb_pkmd.bin
-cd ../..</pre>
 
                     <p>The <code>avb_pkmd.bin</code> file isn't needed for generating a signed release but
                     rather to set the public key used by the device to enforce verified boot.</p>
@@ -588,11 +572,12 @@ cd ../..</pre>
                         <h4><a href="#apex-components">APEX components</a></h4>
 
                         <p>GrapheneOS currently doesn't use out-of-band updates to APEX
-                        components, so these are all signed with the OS releasekey and verified
-                        boot key to avoid needing many extra pairs of keys. Each APEX needs an APK
-                        signing key and verified boot signing key. If you want to ship out-of-band
-                        updates to APEX components, you'll need to deal with this and you should
-                        make a separate pair of keys for each one.</p>
+                        components, so these share the OS releasekey for APK signing and a single
+                        RSA-4096 key for payload signing. On devices using RSA-4096 for verified
+                        boot, the payloads use the OS verified boot key. On devices using
+                        ML-DSA-65 for verified boot, <code>generate-keys</code> creates a separate
+                        <code>apex.pem</code> for the payloads. If you want to ship out-of-band
+                        updates to APEX components, generate a separate pair of keys for each one.</p>
 
                         <p>Consult the upstream documentation on generating these keys. It will
                         likely be covered here in the future, especially if non-flattened APEX
