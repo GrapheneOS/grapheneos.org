@@ -432,7 +432,7 @@ ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "al
                 <p>On Windows:</p>
 
                 <pre>Set-Content -Path allowed_signers.ed25519 -Encoding ascii -Value 'previous allowed_signers content'
-cmd /c 'ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers'</pre>
+Start-Process -Wait -NoNewWindow -RedirectStandardInput allowed_signers ssh-keygen -ArgumentList '-Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig'</pre>
 
                 <p>Download the factory images for the device from <a href="/releases">the releases
                 page</a>. For example, to download the <code><var>VERSION</var></code> release for
@@ -449,7 +449,7 @@ curl -O https://releases.grapheneos.org/<var>DEVICE_NAME</var>-install-<var>VERS
 
                 <p>On Windows:</p>
 
-                <pre>cmd /c 'ssh-keygen -Y verify -f allowed_signers -I contact@grapheneos.org -n "factory images" -s <var>DEVICE_NAME</var>-install-<var>VERSION</var>.zip.sig &lt; <var>DEVICE_NAME</var>-install-<var>VERSION</var>.zip'</pre>
+                <pre>Start-Process -Wait -NoNewWindow -RedirectStandardInput <var>DEVICE_NAME</var>-install-<var>VERSION</var>.zip ssh-keygen -ArgumentList '-Y verify -f allowed_signers -I contact@grapheneos.org -n "factory images" -s <var>DEVICE_NAME</var>-install-<var>VERSION</var>.zip.sig'</pre>
 
                 <p>This will produce the following output when successful:</p>
 
