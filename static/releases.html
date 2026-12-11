@@ -46,6 +46,10 @@
                     <li>
                         <a href="#devices">Devices</a>
                         <ul>
+                            <li><a href="#yogi">Pixel 11 Pro Fold (experimental)</a></li>
+                            <li><a href="#kodiak">Pixel 11 Pro XL (experimental)</a></li>
+                            <li><a href="#grizzly">Pixel 11 Pro (experimental)</a></li>
+                            <li><a href="#cubs">Pixel 11 (experimental)</a></li>
                             <li><a href="#stallion">Pixel 10a</a></li>
                             <li><a href="#rango">Pixel 10 Pro Fold</a></li>
                             <li><a href="#mustang">Pixel 10 Pro XL</a></li>
@@ -613,6 +617,18 @@
             <section id="devices">
                 <h2><a href="#devices">Devices</a></h2>
 
+                {% with codename="yogi", name="Pixel 11 Pro Fold (experimental)" %}
+                    {% include "device.html" %}
+                {% endwith %}
+                {% with codename="kodiak", name="Pixel 11 Pro XL (experimental)" %}
+                    {% include "device.html" %}
+                {% endwith %}
+                {% with codename="grizzly", name="Pixel 11 Pro (experimental)" %}
+                    {% include "device.html" %}
+                {% endwith %}
+                {% with codename="cubs", name="Pixel 11 (experimental)" %}
+                    {% include "device.html" %}
+                {% endwith %}
                 {% with codename="stallion", name="Pixel 10a" %}
                     {% include "device.html" %}
                 {% endwith %}

@@ -240,7 +240,7 @@ async function unlockBootloader(setProgress) {
     return "Bootloader unlocking triggered successfully.";
 }
 
-const supportedDevices = ["stallion", "rango", "mustang", "blazer", "frankel", "tegu", "comet", "komodo", "caiman", "tokay", "akita", "husky", "shiba", "felix", "tangorpro", "lynx", "cheetah", "panther", "bluejay", "raven", "oriole"];
+const supportedDevices = ["yogi", "kodiak", "grizzly", "cubs", "stallion", "rango", "mustang", "blazer", "frankel", "tegu", "comet", "komodo", "caiman", "tokay", "akita", "husky", "shiba", "felix", "tangorpro", "lynx", "cheetah", "panther", "bluejay", "raven", "oriole"];
 
 async function getLatestRelease() {
     let product = await device.getVariable("product");

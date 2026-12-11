@@ -86,6 +86,7 @@
                                     <li><a href="#kernel-microdroid">Microdroid</a></li>
                                     <li><a href="#kernel-6th-through-9th-generation-pixels">6th through 9th generation Pixels</a></li>
                                     <li><a href="#kernel-10th-generation-pixels">10th generation Pixels</a></li>
+                                    <li><a href="#kernel-11th-generation-pixels">11th generation Pixels</a></li>
                                 </ul>
                             </li>
                             <li><a href="#browser-and-webview">Browser and WebView</a></li>
@@ -132,6 +133,10 @@
                     <p>Smartphone and tablet targets:</p>
 
                     <ul>
+                        <li>yogi (Pixel 11 Pro Fold)</li>
+                        <li>kodiak (Pixel 11 Pro XL)</li>
+                        <li>grizzly (Pixel 11 Pro)</li>
+                        <li>cubs (Pixel 11)</li>
                         <li>stallion (Pixel 10a)</li>
                         <li>rango (Pixel 10 Pro Fold)</li>
                         <li>mustang (Pixel 10 Pro XL)</li>
@@ -815,6 +820,28 @@ cd kernel_pixel
 
                         <p>Replace the files in the OS source tree at
                         <code>device/google/laguna-kernels/6.18/grapheneos/<var>codename</var></code>
+                        with your build in <code>out/<var>codename</var>/dist/</code>.</p>
+                    </section>
+
+                    <section id="kernel-11th-generation-pixels">
+                        <h4><a href="#kernel-11th-generation-pixels">11th generation Pixels</a></h4>
+
+                        <p>Sync the kernel sources from the <code>17-qpr2-spacecraft</code> branch.</p>
+
+                        <pre>git clone https://github.com/GrapheneOS/kernel_pixel.git -b 17-qpr2-spacecraft
+cd kernel_pixel
+./sync.sh</pre>
+
+                        <p>Use the <code>yogi</code> kernel target for the Pixel 11 Pro Fold and the
+                        <code>spacecraft</code> kernel target for the Pixel 11, Pixel 11 Pro and
+                        Pixel 11 Pro XL.</p>
+
+                        <p>Build the kernel and modules using the kernel codename.</p>
+
+                        <pre>./build_<var>codename</var>.sh</pre>
+
+                        <p>Replace the files in the OS source tree at
+                        <code>device/google/spacecraft-kernels/6.18/grapheneos/<var>codename</var></code>
                         with your build in <code>out/<var>codename</var>/dist/</code>.</p>
                     </section>
                 </section>
