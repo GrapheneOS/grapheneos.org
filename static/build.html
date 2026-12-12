@@ -1001,8 +1001,7 @@ git checkout <var>VERSION</var></pre>
                 <pre>mkdir -p ~/android/cli
 cd ~/android/cli
 curl -fO https://dl.google.com/android/cli/1.1.17123800/linux_x86_64/android
-echo 'fb2d7340b3169e54e456b44ad332dbb9295a6d47128db87d0f9810e729d23d3d  android' | sha256sum -c
-chmod +x android</pre>
+echo 'fb2d7340b3169e54e456b44ad332dbb9295a6d47128db87d0f9810e729d23d3d  android' | sha256sum -c &amp;&amp; chmod +x android</pre>
 
                 <p>The Android CLI collects usage data by default and starts doing it the first time
                 it's run. Disable it before running the Android CLI:</p>
@@ -1057,10 +1056,10 @@ android sdk update</pre>
 
                 <pre>cd ~/android
 curl -fO https://dl.google.com/dl/android/studio/ide-zips/2025.3.2.6/android-studio-panda2-linux.tar.gz
-echo '32942d8cd7688192cf3cd07bf282fb120035b9bd9b56e6f13c5540e6d39807e9 android-studio-panda2-linux.tar.gz' | sha256sum -c
-tar xvf android-studio-panda2-linux.tar.gz
-rm android-studio-panda2-linux.tar.gz
-mv android-studio studio</pre>
+echo '32942d8cd7688192cf3cd07bf282fb120035b9bd9b56e6f13c5540e6d39807e9  android-studio-panda2-linux.tar.gz' | sha256sum -c &amp;&amp;
+    tar xvf android-studio-panda2-linux.tar.gz &amp;&amp;
+    rm android-studio-panda2-linux.tar.gz &amp;&amp;
+    mv android-studio studio</pre>
 
                 <p>Add the Android Studio executables to your <code>PATH</code>:</p>
 
