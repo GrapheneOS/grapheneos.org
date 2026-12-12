@@ -347,11 +347,15 @@ repo init -u https://github.com/GrapheneOS/platform_manifest.git -b refs/tags/<v
                             <li><a href="https://grapheneos.social/@GrapheneOS/111930136612768280">Mastodon</a></li>
                         </ul>
 
-                        <p>To verify the current <code>allowed_signers</code> file:</p>
+                        <p>These commands verify <code>allowed_signers</code> and move it to
+                        <code>~/.ssh/grapheneos_allowed_signers</code> so Git can use it across
+                        source trees.</p>
 
-                        <pre>echo "previous allowed_signers content" > allowed_signers.ed25519
-        curl -fO https://grapheneos.org/allowed_signers.ed25519.sig
-        ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers</pre>
+                        <pre>echo "previous allowed_signers content" > allowed_signers.ed25519 &amp;&amp;
+    curl -fO https://grapheneos.org/allowed_signers.ed25519.sig &amp;&amp;
+    ssh-keygen -Y verify -f allowed_signers.ed25519 -I contact@grapheneos.org -n "allowed signers" -s allowed_signers.ed25519.sig &lt; allowed_signers &amp;&amp;
+    mkdir -p -m 700 ~/.ssh &amp;&amp;
+    mv allowed_signers ~/.ssh/grapheneos_allowed_signers</pre>
 
                         <p>Verify the manifest:</p>
 
