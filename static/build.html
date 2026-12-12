@@ -1001,12 +1001,15 @@ git checkout <var>VERSION</var></pre>
                 quite out-of-date and should be avoided. The SDK is managed with the
                 <code>android</code> command from the Android CLI, which replaces the deprecated
                 <code>sdkmanager</code> tool. To install the Android CLI at
-                <code>~/android/cli</code>:</p>
+                <code>~/.android/bin/android-cli</code> and symlink it to
+                <code>~/.local/bin/android</code>:</p>
 
-                <pre>mkdir -p ~/android/cli
-cd ~/android/cli
-curl -fO https://dl.google.com/android/cli/1.1.17123800/linux_x86_64/android
-echo 'fb2d7340b3169e54e456b44ad332dbb9295a6d47128db87d0f9810e729d23d3d  android' | sha256sum -c &amp;&amp; chmod +x android</pre>
+                <pre>mkdir -p ~/.android/bin ~/.local/bin
+cd ~/.android/bin
+curl -fO https://dl.google.com/android/cli/1.1.17123800/linux_x86_64/android-cli
+echo '1350e4f182015b833f5e9e80ca7cde8d14f9f6078d110d44fbef87b21556c93f  android-cli' | sha256sum -c &amp;&amp;
+    chmod +x android-cli &amp;&amp;
+    ln -s ~/.android/bin/android-cli ~/.local/bin/android</pre>
 
                 <p>The Android CLI collects usage data by default and starts doing it the first time
                 it's run. Disable it before running the Android CLI:</p>
@@ -1014,11 +1017,9 @@ echo 'fb2d7340b3169e54e456b44ad332dbb9295a6d47128db87d0f9810e729d23d3d  android'
                 <pre>echo --no-metrics &gt;&gt; ~/.androidrc</pre>
 
                 <p>Set <code>ANDROID_HOME</code> to point at the SDK installation in your current
-                shell and shell profile configuration. You also need to add the Android CLI to your
-                <code>PATH</code>. For example:</p>
+                shell and shell profile configuration. For example:</p>
 
-                <pre>export ANDROID_HOME="$HOME/android/sdk"
-export PATH="$HOME/android/cli:$PATH"</pre>
+                <pre>export ANDROID_HOME="$HOME/android/sdk"</pre>
 
                 <p>Install platform-tools for tools like adb and fastboot:</p>
 
