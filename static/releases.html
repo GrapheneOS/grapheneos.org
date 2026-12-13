@@ -722,6 +722,7 @@
                         <li>Terminal (virtual machine management app): replace the pre-granted "All files access" permission with Storage Scopes by default (the update revokes the automatic permission grant for existing users while preserving explicit grants)</li>
                         <li>Dialer: fix upstream bug where the call waiting notification could be delayed until the current call ended</li>
                         <li>Dialer: fix upstream crash when opening the call log if an entry without a phone number is followed by one with a number containing <code>#</code></li>
+                        <li>bionic libc: fix our stack canary hardening for dynamically linked executables where only the dynamic linker's copy of the global stack canary was made read-only at startup</li>
                         <li>Theme Picker: replace "Now Playing" with "shortcuts" in the description of "More lock screen settings" for Australian, British, Canadian and Indian English</li>
                     </ul>
 
