@@ -718,6 +718,7 @@
                     <p>Changes since the 2026121000 release:</p>
 
                     <ul>
+                        <li>Contact Scopes: prevent bypasses by rewriting the backend implementation to build a copy of what an app can access, providing that to the app and having it use the regular query code on the client side instead of relying on Android's standard patterns for sanitizing queries which is too error prone</li>
                         <li>SELinux policy (Pixel 11 series): allow imsmediahaldaemon to query network interfaces on Linux 6.18 to fix VoLTE and VoNR calls disconnecting when answered</li>
                         <li>Terminal (virtual machine management app): replace the pre-granted "All files access" permission with Storage Scopes by default (the update revokes the automatic permission grant for existing users while preserving explicit grants)</li>
                         <li>Bluetooth: fix upstream Android use-after-free bug in service discovery causing Bluetooth process crashes with hands-free calling devices such as smartwatches and car systems (caught by hardware memory tagging)</li>
