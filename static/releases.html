@@ -729,6 +729,7 @@
                         <li>bionic libc: fix restoring the original SIGABRT handler for hardened_malloc in statically linked executables and when the saved handler is SIG_DFL</li>
                         <li>fix upstream Android bug in Bitmap.createBitmap() causing SystemUI to crash when scaling down media artwork with an unknown color space</li>
                         <li>adevtool: exclude kernel command-line <code>rodata</code modes which weaken kernel memory protection to improve <code>rodata</code> protection on devices still using Linux 6.1 where <code>rodata=on</code> is weaker than the default</li>
+                        <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, Pixel 11 series): restore allocation of the memory pool for pKVM IOMMU identity map page tables when the SMMU driver loads, using the same pool sizes as the stock OS and freeing around 8MiB of memory on devices with 12GB of RAM</li>
                         <li>SystemUI: remove delay for end session in power menu to match user switcher menu in Quick Settings</li>
                         <li>Theme Picker: replace "Now Playing" with "shortcuts" in the description of "More lock screen settings" for Australian, British, Canadian and Indian English</li>
                         <li>Camera: update to <a href="https://github.com/GrapheneOS/Camera/releases/tag/95">version 95</a></li>
