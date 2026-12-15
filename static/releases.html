@@ -723,6 +723,7 @@
                         <li>Terminal (virtual machine management app): replace the pre-granted "All files access" permission with Storage Scopes by default (the update revokes the automatic permission grant for existing users while preserving explicit grants)</li>
                         <li>Bluetooth: fix upstream Android use-after-free bug in service discovery causing Bluetooth process crashes with hands-free calling devices such as smartwatches and car systems (caught by hardware memory tagging)</li>
                         <li>Bluetooth: fix 3 related upstream Android use-after-free bugs in service discovery and hands-free calling found while investigating the crash</li>
+                        <li>Bluetooth: fix upstream Android bug where disconnecting a hands-free calling device during service discovery could leak memory or cause Android to skip service discovery for the next device</li>
                         <li>Dialer: fix upstream bug where the call waiting notification could be delayed until the current call ended</li>
                         <li>Dialer: fix upstream crash when opening the call log if an entry without a phone number is followed by one with a number containing <code>#</code></li>
                         <li>bionic libc: fix our stack canary hardening for dynamically linked executables where only the dynamic linker's copy of the global stack canary was made read-only at startup</li>
