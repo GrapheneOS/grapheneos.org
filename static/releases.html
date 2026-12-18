@@ -724,6 +724,7 @@
                         <li>kernel (6.18): fix upstream LTS regression from the update to 6.18.68 by reverting an ALSA timer backport which could cause a deadlock since it relies on a lock missing from 6.18</li>
                         <li>kernel (6.18): backport mainline fix for upstream LTS regression from the update to 6.18.68 where TCP sends could fail instead of copying data in rare cases</li>
                         <li>kernel (6.18): restore 12 upstream patches skipped to preserve the GKI module ABI, including fixes for race conditions and use-after-free bugs in io_uring, IPsec and kernfs along with a fix for Bluetooth L2CAP processing incoming data before the encryption key size is known</li>
+                        <li>kernel (6.18): microdroid: raise mmap_min_addr from 32768 to 65536 for x86_64 to match our x86_64 GKI configuration</li>
                         <li>adevtool: improve process-bulletin-patches command</li>
                     </ul>
 
