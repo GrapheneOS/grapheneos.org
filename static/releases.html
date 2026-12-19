@@ -719,6 +719,7 @@
                     <p>Changes since the 2026121000 release:</p>
 
                     <ul>
+                        <li>SystemUI: fix upstream race condition in lockscreen visibility tracking which could prevent the keyboard showing up in the Setup Wizard in some cases</li>
                         <li>Permission: fix showing prompts for permissions handled by Contact Scopes or Storage Scopes when merging overlapping permission requests from the same app</li>
                         <li>kernel (6.18): update to latest GKI LTS branch revision including update to 6.18.68</li>
                         <li>kernel (6.18): fix upstream LTS regression from the update to 6.18.68 by reverting an ALSA timer backport which could cause a deadlock since it relies on a lock missing from 6.18</li>
