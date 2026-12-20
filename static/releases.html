@@ -732,6 +732,7 @@
                         <li>kernel (6.1): update to latest GKI LTS branch revision including update to 6.1.195</li>
                         <li>kernel (6.1): fix a regression in the upstream Android GKI merge of 6.1.195 where the UFS driver would drop a runtime power management reference twice if the storage device failed to resume for a BSG request (this could allow the storage device to suspend too early)</li>
 <li>kernel (6.1): fix upstream LTS regression from the update to 6.1.195 where connecting a USB device to a hub or dock while disconnecting another could cause a double free in the xHCI driver if the controller reused the old device's slot and setup of the new device failed</li>
+                        <li>exfatprogs: update to 1.4.5</li>
                         <li>Vanadium: update to <a href="https://github.com/GrapheneOS/Vanadium/releases/tag/159.0.8154.112.0">version 159.0.8154.112.0</a></li>
                         <li>boot animation: remove 2 redundant OpenGL ES calls per frame for each display for our centering code</li>
                         <li>boot animation: reduce file size by reusing a single frame for the initial uninterruptible hold</li>
