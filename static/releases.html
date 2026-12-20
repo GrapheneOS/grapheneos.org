@@ -720,6 +720,7 @@
 
                     <ul>
                         <li>SystemUI: fix upstream race condition in lockscreen visibility tracking which could prevent the keyboard showing up in the Setup Wizard in some cases</li>
+                        <li>run full garbage collection on background threads in SystemUI and system_server after locking (doing this synchronously could delay turning off the screen when an accessibility service locked the device)</li>
                         <li>fix upstream race condition in biometric lockout state tracking which could cause a system_server crash or loss of lockout state</li>
                         <li>Permission: fix showing prompts for permissions handled by Contact Scopes or Storage Scopes when merging overlapping permission requests from the same app</li>
                         <li>kernel (6.18): update to latest GKI LTS branch revision including update to 6.18.68</li>
