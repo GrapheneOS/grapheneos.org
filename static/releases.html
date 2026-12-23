@@ -728,6 +728,7 @@
                         <li>kernel (6.18): fix upstream LTS regression from the update to 6.18.68 by reverting an ALSA timer backport which could cause a deadlock since it relies on a lock missing from 6.18</li>
                         <li>kernel (6.18): backport mainline fix for upstream LTS regression from the update to 6.18.68 where TCP sends could fail instead of copying data in rare cases</li>
                         <li>kernel (6.18): restore 12 upstream patches skipped to preserve the GKI module ABI, including fixes for race conditions and use-after-free bugs in io_uring, IPsec and kernfs along with a fix for Bluetooth L2CAP processing incoming data before the encryption key size is known</li>
+                        <li>kernel (6.18): fix a use-after-free in Android's wakeup reason reporting code which could trigger a kernel panic if a driver had already freed the interrupt name (caught by MTE)</li>
                         <li>kernel (6.18): microdroid: raise mmap_min_addr from 32768 to 65536 for x86_64 to match our x86_64 GKI configuration</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, Pixel 11 series): fix upstream race condition in the Pixel audio driver which could cause a use-after-free if a signal or system suspend interrupted the wait for a lock while closing an audio stream</li>
                         <li>kernel (Pixel 11 series): fix upstream Pixel suspend accounting bug where, starting with the second suspend after boot, the kernel could fail to power off components such as the camera ISP, TPU and GXP</li>
@@ -775,7 +776,6 @@
                         <li>bionic libc: fix restoring the original SIGABRT handler for hardened_malloc in statically linked executables when the saved handler is SIG_DFL</li>
                         <li>fix upstream Android bug in Bitmap.createBitmap() causing SystemUI to crash when scaling down media artwork with an unknown color space</li>
                         <li>adevtool: exclude kernel command-line <code>rodata</code> modes which weaken kernel memory protection to improve <code>rodata</code> protection on devices still using Linux 6.1 where <code>rodata=on</code> is weaker than the default</li>
-                        <li>kernel (6.18): fix a use-after-free in Android's wakeup reason reporting code which could trigger a kernel panic if a driver had already freed the interrupt name (caught by MTE)</li>
                         <li>kernel (Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, Pixel 11 series): restore allocation of the memory pool for pKVM IOMMU identity map page tables when the SMMU driver loads, using the same pool sizes as the stock OS and freeing around 8MiB of memory on devices with 12GB of RAM</li>
                         <li>SystemUI: remove delay for end session in power menu to match user switcher menu in Quick Settings</li>
                         <li>Theme Picker: replace "Now Playing" with "shortcuts" in the description of "More lock screen settings" for Australian, British, Canadian and Indian English</li>
