@@ -741,9 +741,11 @@
                         <li>kernel (Pixel 11 series): fix upstream Pixel suspend accounting bug where, starting with the second suspend after boot, the kernel could fail to power off components such as the camera ISP, TPU and GXP</li>
                         <li>kernel (Pixel 11 series): fix a regression in the 6.18 kernel port which could cause a kernel panic if the PCIe link to the cellular modem was still down when resuming from suspend</li>
                         <li>kernel (Pixel 11 series): fix a regression in the 6.18 kernel port which prevented the UFS storage link from automatically entering a low power state after 1ms of inactivity</li>
-                        <li>kernel (6.1): update to latest GKI LTS branch revision including update to 6.1.195</li>
+                        <li>kernel (6.1): update to latest GKI LTS branch revision including update to 6.1.196</li>
                         <li>kernel (6.1): fix a regression in the upstream Android GKI merge of 6.1.195 where the UFS driver would drop a runtime power management reference twice if the storage device failed to resume for a BSG request (this could allow the storage device to suspend too early)</li>
 <li>kernel (6.1): fix upstream LTS regression from the update to 6.1.195 where connecting a USB device to a hub or dock while disconnecting another could cause a double free in the xHCI driver if the controller reused the old device's slot and setup of the new device failed</li>
+                        <li>kernel (6.1): backport mainline change to fix upstream LTS regression from the update to 6.1.196 where the FunctionFS USB driver could deadlock if different threads started and cancelled transfers concurrently (ADB and MTP each use a single thread for this)</li>
+                        <li>kernel (6.1): backport fix queued for 6.1.197 for an incomplete use-after-free fix in 6.1.196 where closing a TUN or TAP device could race with netfilter logging or queueing and cause a null pointer dereference (no known way to trigger this on Android)</li>
                         <li>exfatprogs: update to 1.4.5</li>
                         <li>Vanadium: update to <a href="https://github.com/GrapheneOS/Vanadium/releases/tag/159.0.8154.112.0">version 159.0.8154.112.0</a></li>
                         <li>boot animation: remove 2 redundant OpenGL ES calls per frame for each display for our centering code</li>
