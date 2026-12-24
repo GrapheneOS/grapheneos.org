@@ -1,5 +1,8 @@
 #!/bin/bash
 
+set -o errexit -o nounset -o pipefail
+shopt -s inherit_errexit
+
 npm ci --ignore-scripts
 
 python3 -m venv --clear venv
