@@ -726,6 +726,7 @@
                         <li>Health Connect: fix rare upstream race condition when switching users which can cause a system_server crash</li>
                         <li>Permission: fix showing prompts for permissions handled by Contact Scopes or Storage Scopes when merging overlapping permission requests from the same app</li>
                         <li>SELinux policy: fix upstream Android 17 QPR2 regression where installing or updating an app with an APK Signature Scheme v4 signature (<code>.idsig</code>) failed with an error if the install required user confirmation</li>
+                        <li>Wi-Fi: fix upstream bug causing Wi-Fi Direct and Wi-Fi Aware to unnecessarily require precise location access for some apps installed in secondary users, work profiles or Private Space but not in Owner</li>
                         <li>Bluetooth: backport fix from AOSP for upstream Android 17 QPR2 regression making Bluetooth LE transfers very slow for some apps using GATT rather than the faster L2CAP (fixed for the Pixel OS in QPR3 Beta)</li>
                         <li>Bluetooth: fix upstream Android out-of-bounds read which could crash the Bluetooth process or expose parts of its memory to the connected device when an app closed a Bluetooth LE L2CAP socket with unread data</li>
                         <li>Bluetooth: fix upstream Android bug which could corrupt up to 12 bytes at the end of outgoing Bluetooth LE L2CAP packets close to 64 KiB and cause transfers to fail</li>
