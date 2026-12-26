@@ -758,6 +758,7 @@
                         <li>Vanadium: update to <a href="https://github.com/GrapheneOS/Vanadium/releases/tag/159.0.8154.112.0">version 159.0.8154.112.0</a></li>
                         <li>boot animation: remove 2 redundant OpenGL ES calls per frame for each display for our centering code</li>
                         <li>boot animation: reduce file size by reusing a single frame for the initial uninterruptible hold</li>
+                        <li>Network Location: use <code>native_method!</code> to replace <code>#[unsafe(no_mangle)]</code> for JNI to avoid using any unsafe code</li>
                         <li>adevtool: improve process-bulletin-patches command</li>
                     </ul>
 
