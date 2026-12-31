@@ -720,6 +720,7 @@
                     <p>Changes since the 2026122600 release:</p>
 
                     <ul>
+                        <li>libgui: fix use-after-free in BBQSurface allocation thread</li>
                         <li>Sandboxed Google Play compatibility layer: report com.google.android.c2dm.permission.SEND as a <code>signature|privileged</code> permission defined by Play services rather than showing it's actually a <code>internal|knownSigner</code> permission defined by GmsCompat since Facebook apps including Facebook, Instagram and Messenger have started checking to secure push messaging on devices without built-in Play services</li>
                         <li>conscrypt: prefer P-384 as the classical TLS key exchange for apps when hybrid post-quantum secure key exchange via X25519MLKEM768 isn't available on the server to avoid using 256-bit ECC via X25519</li>
                         <li>kernel (6.18): backport mainline fix for upstream LTS regression from the update to 6.18.65 which caused two harmless debugfs warnings at every boot</li>
