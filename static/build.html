@@ -751,8 +751,9 @@ repo sync -j8</pre>
 
                         <p>To sync the kernel sources:</p>
 
-                        <pre>git clone https://gitlab.com/grapheneos/kernel_pixel_6.1.git -b 17-qpr2 --recurse-submodules
-cd kernel_pixel_6.1</pre>
+                        <pre>git clone https://github.com/GrapheneOS/kernel_pixel.git -b 17-qpr2
+cd kernel_pixel
+./sync.sh</pre>
 
                         <p>Select the correct kernel codename for the device model:</p>
 
@@ -778,11 +779,11 @@ cd kernel_pixel_6.1</pre>
 
                         <p>To build the kernel and modules:</p>
 
-                        <pre>KLEAF_REPO_MANIFEST=aosp_manifest.xml ./build_<var>codename</var>.sh</pre>
+                        <pre>./build_<var>codename</var>.sh</pre>
 
                         <p>Replace the files in the OS source tree at
-                        <code>device/google/<var>codename</var>-kernels/6.1/grapheneos/</code> with
-                        your build in <code>out/<var>codename</var>/dist/</code>.</p>
+                        <code>device/google/pixel-kernels/6.18/grapheneos/<var>codename</var></code>
+                        with your build in <code>out/<var>codename</var>/dist/</code>.</p>
                     </section>
 
                     <section id="kernel-10th-generation-pixels">
