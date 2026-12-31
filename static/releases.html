@@ -722,6 +722,7 @@
                     <ul>
                         <li>Sandboxed Google Play compatibility layer: report com.google.android.c2dm.permission.SEND as a <code>signature|privileged</code> permission defined by Play services rather than showing it's actually a <code>internal|knownSigner</code> permission defined by GmsCompat since Facebook apps including Facebook, Instagram and Messenger have started checking to secure push messaging on devices without built-in Play services</li>
                         <li>conscrypt: prefer P-384 as the classical TLS key exchange for apps when hybrid post-quantum secure key exchange via X25519MLKEM768 isn't available on the server to avoid using 256-bit ECC via X25519</li>
+                        <li>kernel (6th through 9th generation Pixels and Pixel 10a): port all the drivers from Linux 6.1 to our 6.18 kernel branch and switch to it, which means all supported devices now use Linux 6.18</li>
                     </ul>
 
                     <p>All of the Android 17 QPR2 security patches from the current January 2027, February 2027, March 2027, April 2027, May 2027 and June 2027 Android Security Bulletins are included in the 2026122601 security preview release. List of additional fixed CVEs:</p>
