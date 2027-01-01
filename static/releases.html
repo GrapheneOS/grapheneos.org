@@ -778,6 +778,7 @@
                         <li>Media Provider: fix upstream Android vulnerability allowing apps without storage permissions to read and modify other apps' files by moving directories such as Documents, Download, Android/data and Android/obb (renaming, moving or trashing directories now requires their actual names apart from ASCII case differences)</li>
                         <li>Media Provider: fix upstream Android vulnerability allowing apps without storage permissions to rename or move directories containing unindexed files from other apps</li>
                         <li>Media Provider: fix upstream Android vulnerability allowing apps with write access to an outdated MediaStore entry to move another app's directory</li>
+                        <li>Pixel 11 series: exempt AOSP ImsStack from location indicators to avoid spurious usage indicators</li>
                         <li>kernel (6.18): update to latest GKI LTS branch revision including update to 6.18.70</li>
                         <li>kernel (6.18): fix upstream LTS regression from the update to 6.18.68 by reverting an ALSA timer backport which could cause a deadlock since it relies on a lock missing from 6.18</li>
                         <li>kernel (6.18): backport mainline fix for upstream LTS regression from the update to 6.18.68 where TCP sends could fail instead of copying data in rare cases</li>
