@@ -265,8 +265,8 @@ async function downloadRelease(setProgress) {
     // Download and cache the zip as a blob
     setInstallerState({ state: InstallerState.DOWNLOADING_RELEASE, active: true });
     setProgress(`Downloading ${latestZip}...`);
-    await blobStore.init();
     try {
+        await blobStore.init();
         await blobStore.download(`${RELEASES_URL}/${latestZip}`, (progress) => {
             setProgress(`Downloading ${latestZip}...`, progress);
         });
