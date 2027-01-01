@@ -1082,6 +1082,14 @@
                             Samsung's data. Alternatively, the standard servers can be enabled in
                             the Settings app which will use https://1.ssiloc.com/p4/42F3.</p>
 
+                            <p>These devices also download ionospheric corrections from
+                            samsung.psds.grapheneos.org. Each request identifies a grid covering
+                            the device's approximate location. GrapheneOS caches each grid so
+                            Samsung sees the proxy's IP address when a download is needed.
+                            In Settings, you can select the standard server to download directly
+                            from Samsung or turn off ionospheric correction downloads. Both
+                            server options use HTTPS.</p>
+
                             <p>Pixel 6, Pixel 6 Pro, Pixel 6a, Pixel 7, Pixel 7 Pro, Pixel 7a, Pixel
                             Fold, Pixel 8 and Pixel 8 Pro use a Broadcom GNSS chip. Almanacs are
                             downloaded from
