@@ -10,7 +10,46 @@ if ! flock -n $fd; then
     exit 1
 fi
 
-./process-static $fd
+if [[ $# -gt 1 ]]; then
+    echo "usage: $0 [PREBUILT]" >&2
+    exit 1
+elif [[ $# -eq 1 ]]; then
+    # output directory of release-build from https://github.com/GrapheneOS/script
+    prebuilt=$1
+    if ! [[ -d $prebuilt/static-tmp && -f $prebuilt/os-releases.txt ]]; then
+        echo "$prebuilt is not a build of the site" >&2
+        exit 1
+    fi
+
+    rm -rf static-tmp nginx-tmp
+    cp -r "$prebuilt/static-tmp" static-tmp
+
+    # nginx starts as root and has the TLS keys, so its configuration comes from this
+    # checkout, and only the hashes in it from the build
+    cp -a nginx nginx-tmp
+    replace=
+    paths=$(grep -ohP '\[\[(path|integrity)\|\K[^]]+' nginx/{nginx,preload}.conf | sort -u)
+    for path in $paths; do
+        files=(static-tmp"${path%/*}"/+([0-9a-f])."${path##*/}")
+        if [[ ${#files[@]} -ne 1 || ! -f ${files[0]} ]]; then
+            echo "$prebuilt does not have exactly one version of $path" >&2
+            exit 1
+        fi
+        sri_hash=sha256-$(openssl dgst -sha256 -binary "${files[0]}" | openssl base64 -A)
+        replace+=";s@\[\[integrity|$path\]\]@$sri_hash@g"
+        replace+=";s@\[\[path|$path\]\]@${files[0]#static-tmp}@g"
+    done
+    sed -i "$replace" nginx-tmp/nginx.conf nginx-tmp/preload.conf
+
+    if [[ -f indexnow-key.txt ]]; then
+        index_now_key="$(cat indexnow-key.txt)"
+        echo "$index_now_key" > "static-tmp/$index_now_key.txt"
+        brotli "static-tmp/$index_now_key.txt"
+        zopfli "static-tmp/$index_now_key.txt"
+    fi
+else
+    ./process-static $fd
+fi
 
 . servers.sh
 
